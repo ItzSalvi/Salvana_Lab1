@@ -1,0 +1,101 @@
+/* ===== Student Identity Cipher — "Terminal" theme ===== */
+:root{
+  --bg:#070b07;
+  --panel:#0c130c;
+  --line:#1d3a22;
+  --green:#5ef38c;
+  --green-dim:#3aa15e;
+  --green-faint:#8fffba;
+  --amber:#ffcf6e;
+  --red:#ff6b6b;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 16px;
+  background:rgb(255,255,255);
+  color:var(--green);
+  font-family:"arial";
+  font-size:15px;
+  line-height:1.5;
+}
+
+
+.term{
+  width:100%;
+  max-width:720px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:26px 26px 18px;
+}
+
+
+/* fields */
+.fields{ margin-top:18px; display:grid; gap:14px; }
+.row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.field{ display:flex; flex-direction:column; gap:6px; }
+.tag{ color:black }
+.tag em{ color:#557; font-style:normal; }
+
+input{
+  width:100%;
+  background:rgb(255,255,255);
+  border:1px solid var(--line);
+  border-radius:6px;
+  color:black;
+  font:inherit;
+  padding:11px 12px;
+  caret-color:black;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+input::placeholder{ color:black; }
+input[type=number]{ -moz-appearance:textfield; }
+
+/* buttons */
+.actions{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 6px; }
+.btn{
+  font:inherit; font-size:13.5px; cursor:pointer;
+  padding:9px 14px; border-radius:6px;
+  background:white; border:1px solid var(--line);
+  color:black;
+}
+.btn:hover{ border-color:var(--green); box-shadow:0 0 14px rgba(94,243,140,.2); }
+.btn:focus-visible{ outline:2px solid var(--green-faint); outline-offset:2px; }}
+
+/* error */
+.error{
+  min-height:1.2em; margin:6px 0 0;
+  color:var(--red); font-size:13px;
+}
+.error::before{ content:""; }
+.error:not(:empty)::before{ content:"! "; }
+
+/* io */
+.io{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+.io__col{ display:flex; flex-direction:column; gap:7px; }
+.io__label{ color:black }
+textarea{
+  width:100%; resize:vertical; min-height:90px;
+  background:white;
+  outline:none;
+}
+
+.term__foot{
+  margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+  color:var(--green-dim); font-size:11.5px;
+}
+
+@media (max-width:540px){
+  .row, .io{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce){
+  .cursor{ animation:none; }
+}

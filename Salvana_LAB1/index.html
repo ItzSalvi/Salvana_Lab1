@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Identity Cipher — Terminal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="term">
+    <header class="term__head">
+      <h1 style="color:black">Student Identity Cipher<span class="cursor"></span></h1>
+      <p class="sub" style="color:black">caesar shift &middot; E = (X + N) % 26 &middot; D = (X &minus; N) % 26</p>
+    </header>
+
+    <section class="fields">
+      <label class="field">
+        <span class="tag">Full Name</span>
+        <input id="fullName" type="text" autocomplete="off" placeholder="ex. John Paul Salvaña" />
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span class="tag">Year Level</span>
+          <input id="yearLevel" type="text" autocomplete="off" placeholder="ex. 1-5" />
+        </label>
+        <label class="field">
+          <span class="tag">Course</span>
+          <input id="course" type="text" autocomplete="off" placeholder="ex. BSIT" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="tag">key N<em> [shift 1&ndash;25] (negative for decryption)</em></span>
+        <input id="keyN" type="number" min="1" max="25" placeholder="ex. 3" />
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="encryptBtn" class="btn btn--enc" type="button">[ encrypt ]</button>
+      <button id="decryptBtn" class="btn btn--dec" type="button">[ decrypt ]</button>
+      <button id="swapBtn"  hidden  class="btn btn--ghost" type="button">[ output &rarr; input ]</button>
+      <button id="clearBtn"   class="btn btn--ghost" type="button">[ clear ]</button>
+    </div>
+    
+    <p id="errorMsg" class="error" role="alert"></p>
+
+    <section class="io">
+      <div class="io__col">
+        <span class="io__label">input :: combined_plaintext</span>
+        <textarea id="inputText" rows="3" spellcheck="false"></textarea>
+      </div>
+      <div class="io__col">
+        <span class="io__label">output</span>
+        <textarea id="output" rows="3" spellcheck="false" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
